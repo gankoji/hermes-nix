@@ -1,0 +1,17 @@
+#cloud-config
+package_update: true
+packages:
+  - curl
+  - xz-utils
+  - bzip2
+  - ca-certificates
+  - git
+runcmd:
+  - |
+    bash -lc '
+      set -euxo pipefail
+      export PROVIDER=hetznercloud
+      export NIX_CHANNEL=nixos-25.11
+      curl -fsSL https://raw.githubusercontent.com/elitak/nixos-infect/master/nixos-infect \
+        | bash 2>&1 | tee /root/nixos-infect.log
+    '
